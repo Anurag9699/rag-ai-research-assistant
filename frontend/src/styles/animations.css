@@ -1,0 +1,800 @@
+/* Animation Keyframes and Classes */
+
+/* ===== Message Animations ===== */
+@keyframes messageSlideInRight {
+  from {
+    opacity: 0;
+    transform: translate3d(30px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes messageSlideInLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-30px, 0, 0) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.message-enter-user {
+  animation: messageSlideInRight var(--duration-message) var(--ease-out);
+  will-change: transform, opacity;
+}
+
+.message-enter-ai {
+  animation: messageSlideInLeft 500ms var(--ease-out);
+  will-change: transform, opacity;
+}
+
+/* ===== Button Animations ===== */
+@keyframes buttonGlow {
+  0%, 100% {
+    box-shadow: 0 0 10px var(--glow-primary);
+  }
+  50% {
+    box-shadow: 0 0 20px var(--glow-primary), 0 0 40px var(--glow-secondary);
+  }
+}
+
+@keyframes buttonRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes buttonPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.btn-hover-glow:hover {
+  animation: buttonGlow 2s ease-in-out infinite;
+}
+
+.btn-hover-rotate:hover {
+  animation: buttonRotate var(--duration-normal) var(--ease-smooth) forwards;
+}
+
+.btn-pulse {
+  animation: buttonPulse 1s var(--ease-in-out) infinite;
+}
+
+/* ===== Loading Animations ===== */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes wave {
+  0%, 100% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes gradientWave {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.05) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+}
+
+.pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+.gradient-wave {
+  background: linear-gradient(270deg, var(--primary), var(--secondary), var(--primary));
+  background-size: 200% 200%;
+  animation: gradientWave 3s ease infinite;
+}
+
+/* ===== Particle Animations ===== */
+@keyframes particleBurst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) scale(0);
+  }
+}
+
+@keyframes particleFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(var(--float-x, 10px), var(--float-y, -20px), 0);
+  }
+}
+
+@keyframes particleSparkle {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes particleDisperse {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(0.5);
+  }
+}
+
+.particle-burst {
+  animation: particleBurst 600ms var(--ease-out) forwards;
+}
+
+.particle-float {
+  animation: particleFloat 3s var(--ease-in-out) infinite;
+}
+
+.particle-sparkle {
+  animation: particleSparkle 1s var(--ease-in-out) infinite;
+}
+
+.particle-disperse {
+  animation: particleDisperse 800ms var(--ease-out) forwards;
+}
+
+/* ===== Page Transition Animations ===== */
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pageScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pageSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes panelScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.page-fade-in {
+  animation: pageFadeIn var(--duration-extra-slow) var(--ease-in-out);
+}
+
+.page-scale-in {
+  animation: pageScaleIn var(--duration-extra-slow) var(--ease-out);
+}
+
+.page-slide-up {
+  animation: pageSlideUp var(--duration-slow) var(--ease-out);
+}
+
+.panel-scale-in {
+  animation: panelScaleIn var(--duration-extra-slow) var(--ease-out);
+}
+
+/* ===== Login Component Entrance Animations ===== */
+@keyframes loginPanelEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes loginLogoPulseRotate {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1) rotate(180deg);
+  }
+  75% {
+    transform: scale(0.95) rotate(270deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(360deg);
+  }
+}
+
+@keyframes loginFadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes loginButtonFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Login entrance animation classes */
+.login-panel-enter {
+  animation: loginPanelEnter 600ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.login-logo-enter {
+  animation: loginLogoPulseRotate 800ms cubic-bezier(0.34, 1.56, 0.64, 1) 200ms forwards;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.login-title-enter {
+  animation: loginFadeInUp 500ms var(--ease-out) 400ms forwards;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.login-subtitle-enter {
+  animation: loginFadeInUp 500ms var(--ease-out) 500ms forwards;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.login-button-enter {
+  animation: loginButtonFadeIn 600ms cubic-bezier(0.34, 1.56, 0.64, 1) 600ms forwards;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* ===== Login Error State Animations ===== */
+@keyframes loginErrorShake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  10% {
+    transform: translateX(-8px);
+  }
+  20% {
+    transform: translateX(8px);
+  }
+  30% {
+    transform: translateX(-8px);
+  }
+  40% {
+    transform: translateX(8px);
+  }
+  50% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes errorMessageSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    max-height: 100px;
+  }
+}
+
+.login-error-shake {
+  animation: loginErrorShake 600ms var(--ease-in-out) 2;
+}
+
+/* ===== Login Success State Animations ===== */
+@keyframes successCheckmarkScaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes successParticleBurst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) scale(0);
+  }
+}
+
+@keyframes successGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(16, 185, 129, 0.8), 0 0 60px rgba(16, 185, 129, 0.4);
+  }
+}
+
+/* ===== Error/Success Animations ===== */
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  10%, 30%, 50%, 70%, 90% {
+    transform: translateX(-10px);
+  }
+  20%, 40%, 60%, 80% {
+    transform: translateX(10px);
+  }
+}
+
+@keyframes shakeIntense {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  10% {
+    transform: translateX(-5px);
+  }
+  20% {
+    transform: translateX(5px);
+  }
+  30% {
+    transform: translateX(-10px);
+  }
+  40% {
+    transform: translateX(10px);
+  }
+  50% {
+    transform: translateX(-15px);
+  }
+  60% {
+    transform: translateX(15px);
+  }
+  70% {
+    transform: translateX(-10px);
+  }
+  80% {
+    transform: translateX(10px);
+  }
+  90% {
+    transform: translateX(-5px);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes checkmark {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes pulseError {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+  }
+}
+
+@keyframes pulseSuccess {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+  }
+}
+
+.shake {
+  animation: shake 500ms var(--ease-in-out);
+}
+
+.shake-intense {
+  animation: shakeIntense 600ms var(--ease-in-out);
+}
+
+.bounce {
+  animation: bounce 600ms var(--ease-bounce);
+}
+
+.bounce-in {
+  animation: bounceIn var(--duration-extra-slow) var(--ease-bounce);
+}
+
+.checkmark-in {
+  animation: checkmark 500ms var(--ease-out);
+}
+
+.pulse-error {
+  animation: pulseError 1s var(--ease-in-out) 2;
+}
+
+.pulse-success {
+  animation: pulseSuccess 1s var(--ease-in-out) 2;
+}
+
+/* ===== Welcome Screen Animations ===== */
+@keyframes iconBounceRotate {
+  0% {
+    opacity: 0;
+    transform: scale(0.5) rotate(0deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.1) rotate(360deg);
+  }
+  80% {
+    transform: scale(0.95) rotate(360deg);
+  }
+  100% {
+    transform: scale(1) rotate(360deg);
+  }
+}
+
+@keyframes cardFlipIn {
+  from {
+    opacity: 0;
+    transform: perspective(1000px) rotateY(-90deg);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1000px) rotateY(0deg);
+  }
+}
+
+@keyframes cardLift {
+  from {
+    transform: translateY(0) scale(1);
+    box-shadow: var(--shadow-md);
+  }
+  to {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: var(--shadow-xl), var(--shadow-glow);
+  }
+}
+
+@keyframes borderTrace {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.icon-bounce-rotate {
+  animation: iconBounceRotate var(--duration-extra-slow) var(--ease-bounce);
+}
+
+.card-flip-in {
+  animation: cardFlipIn 500ms var(--ease-out);
+  backface-visibility: hidden;
+}
+
+.card-lift:hover {
+  animation: cardLift var(--duration-normal) var(--ease-out) forwards;
+}
+
+/* ===== Sidebar Animations ===== */
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes borderGrow {
+  from {
+    height: 0%;
+  }
+  to {
+    height: 100%;
+  }
+}
+
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 0% 100%;
+  }
+}
+
+.sidebar-enter {
+  animation: slideInFromLeft var(--duration-page) var(--ease-out);
+}
+
+.chat-area-enter {
+  animation: slideInFromRight var(--duration-page) var(--ease-out);
+}
+
+.border-grow {
+  animation: borderGrow 300ms var(--ease-out) forwards;
+}
+
+.gradient-move {
+  animation: gradientMove 10s linear infinite;
+}
+
+/* ===== Focus Animations ===== */
+@keyframes outlineDraw {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes focusGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 2px var(--primary);
+  }
+  50% {
+    box-shadow: 0 0 0 2px var(--primary), 0 0 10px var(--glow-primary);
+  }
+}
+
+.focus-outline {
+  animation: outlineDraw 300ms var(--ease-out) forwards;
+}
+
+.focus-glow {
+  animation: focusGlow 2s var(--ease-in-out) infinite;
+}
+
+/* ===== Typing Effect ===== */
+@keyframes typing {
+  0%, 100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes typingDot {
+  0%, 20%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.typing-indicator span {
+  animation: typingDot 1.4s infinite;
+}
+
+.typing-indicator span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-indicator span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* ===== Gradient Animations ===== */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes gradientRotate {
+  0% {
+    filter: hue-rotate(0deg);
+  }
+  100% {
+    filter: hue-rotate(360deg);
+  }
+}
+
+.gradient-shift {
+  background-size: 200% 200%;
+  animation: gradientShift 3s ease infinite;
+}
+
+.gradient-rotate {
+  animation: gradientRotate 10s linear infinite;
+}
+
+/* ===== Stagger Delays ===== */
+.stagger-1 { animation-delay: 80ms; }
+.stagger-2 { animation-delay: 160ms; }
+.stagger-3 { animation-delay: 240ms; }
+.stagger-4 { animation-delay: 320ms; }
+.stagger-5 { animation-delay: 400ms; }
+.stagger-6 { animation-delay: 480ms; }
+
+/* ===== GPU Acceleration Helpers ===== */
+.gpu-accelerated {
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* ===== Reduced Motion Overrides ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 50ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 50ms !important;
+  }
+  
+  .particle-burst,
+  .particle-float,
+  .particle-sparkle,
+  .particle-disperse,
+  .gradient-shift,
+  .gradient-rotate,
+  .gradient-move,
+  .gradient-wave {
+    animation: none !important;
+  }
+}
